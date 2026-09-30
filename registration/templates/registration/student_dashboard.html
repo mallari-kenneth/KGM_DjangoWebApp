@@ -7,12 +7,12 @@
 <body>
 
 <h1>Student Dashboard</h1>
-
 <h2>Total Students: {{ total_students }}</h2>
 
 <hr>
 
 <h2>Students by Program</h2>
+
 <table border="1">
     <tr>
         <th>Program</th>
@@ -34,6 +34,7 @@
 <hr>
 
 <h2>Students by Year Level</h2>
+
 <table border="1">
     <tr>
         <th>Year Level</th>
@@ -56,7 +57,34 @@
 
 <h2>Student Records</h2>
 
-<p id="status"></p>
+<section>
+    <label for="student-search">Search name or email:</label>
+    <input
+        type="search"
+        id="student-search"
+        placeholder="Type a name or email"
+    >
+
+    <label for="program-filter">Filter by program:</label>
+    <select id="program-filter">
+        <option value="">All programs</option>
+    </select>
+
+    <button type="button" id="clear-filters">
+        Clear Filters
+    </button>
+
+    <button type="button" id="refresh-students">
+        Refresh Data
+    </button>
+</section>
+
+<p id="result-count" aria-live="polite">Showing 0 students</p>
+
+<span id="student-count">0</span>
+
+<p id="loading-message">Loading students...</p>
+<p id="error-message"></p>
 
 <table border="1">
     <thead>
@@ -69,8 +97,7 @@
         </tr>
     </thead>
 
-    <tbody id="student-table-body">
-    </tbody>
+    <tbody id="student-table-body"></tbody>
 </table>
 
 <hr>
